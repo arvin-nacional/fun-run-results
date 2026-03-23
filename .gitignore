@@ -1,0 +1,15 @@
+# Excel temporary files
+~$*.xlsx
+~$*.xls
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Generated files
+table_rows.txt
+
+# OS files
+.DS_Store
+Thumbs.db

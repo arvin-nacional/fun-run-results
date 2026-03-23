@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAUSAP FUN RUN 2026 - Official Race Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #F77F00;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --success: #06D6A0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: url('https://static.wixstatic.com/media/ac347a_5c0bb06aed8b4320aeba6003c46a2002~mv2.png') center center / cover no-repeat;
+            color: white;
+            padding: 80px 40px;
+            position: relative;
+            overflow: hidden;
+            min-height: 420px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(2, 63, 143, 0.8);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 3px 6px rgba(0,0,0,0.4);
+            line-height: 1.1;
+        }
+
+        .hero-details {
+            font-size: 1.15rem;
+            margin: 24px 0 0;
+            line-height: 1.8;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-details div {
+            margin: 4px 0;
+        }
+
+        .hero-image {
+            flex: 0 0 600px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            max-height: 420px;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 30px rgba(0,0,0,0.35));
+        }
+
+        .categories {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .category-badge {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .category-badge:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 50px 20px; min-height: auto; }
+            .hero-content { flex-direction: column; text-align: center; }
+            .hero-image { flex: 0 0 auto; order: -1; }
+            .hero-image img { max-height: 200px; }
+            .hero h1 { font-size: 2.2rem; }
+            .categories { justify-content: center; }
+        }
+
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        section {
+            margin-bottom: 80px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin: 25px 0 15px;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 60px 40px;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary);
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(255,107,53,0.3);
+        }
+
+        .highlight-box h3 {
+            color: white;
+            margin-top: 0;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+        }
+
+        ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .schedule-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .schedule-item {
+            display: flex;
+            padding: 20px 30px;
+            border-bottom: 1px solid #eee;
+            transition: background 0.3s;
+        }
+
+        .schedule-item:hover {
+            background: #f8f9fa;
+        }
+
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+
+        .schedule-time {
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 120px;
+            font-size: 1.1rem;
+        }
+
+        .schedule-event {
+            color: var(--dark);
+        }
+
+        .faq-item {
+            background: white;
+            padding: 25px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+            border-left: 4px solid var(--accent);
+        }
+
+        .faq-question {
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .faq-answer {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+            border-radius: 20px;
+            margin: 60px 0;
+        }
+
+        .cta-section h2 {
+            color: white;
+        }
+
+        .cta-section h2::after {
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .social-btn:hover {
+            background: white;
+            color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hashtags {
+            margin: 20px 0;
+            font-size: 1.1rem;
+            color: var(--accent);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-details {
+                font-size: 0.95rem;
+            }
+
+            .hero-label {
+                font-size: 0.7rem;
+                padding: 4px 14px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+                margin-bottom: 20px;
+            }
+
+            h3 {
+                font-size: 1.15rem;
+                margin: 18px 0 10px;
+            }
+
+            .container {
+                padding: 30px 15px;
+            }
+
+            section {
+                margin-bottom: 40px;
+            }
+
+            nav {
+                padding: 8px 0;
+            }
+
+            nav ul {
+                gap: 6px;
+                padding: 0 10px;
+                justify-content: flex-start;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+            }
+
+            nav a {
+                font-size: 0.7rem;
+                padding: 6px 10px;
+                background: #f8f9fa;
+                border-radius: 20px;
+                display: inline-block;
+                white-space: nowrap;
+            }
+
+            .schedule-item {
+                flex-direction: column;
+                gap: 5px;
+                padding: 12px 15px;
+            }
+
+            .schedule-time {
+                font-size: 0.95rem;
+                min-width: auto;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .info-card {
+                padding: 20px;
+            }
+
+            .intro {
+                padding: 25px 20px;
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+
+            ul li {
+                padding: 6px 0 6px 22px;
+                font-size: 0.9rem;
+            }
+
+            .highlight-box {
+                padding: 20px 18px;
+            }
+
+            .cta-section {
+                padding: 35px 20px;
+            }
+
+            .faq-item {
+                padding: 15px;
+            }
+
+            .faq-question {
+                font-size: 0.95rem;
+            }
+
+            .faq-answer {
+                font-size: 0.85rem;
+            }
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255,107,53,0.4);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 99;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255,107,53,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="hero-label">KAUSAP FUN RUN 2026</span>
+                <h1>Official Race Guide</h1>
+                <div class="hero-details">
+                    <div>📅 <strong>March 22, 2026 | </strong> Sunday</div>
+                    <div>📍 <strong>Ortigas East</strong></div>
+                    <div>🕑 <strong>02:00 AM to 11:00 AM</strong></div>
+                </div>
+                <div class="categories">
+                    <span class="category-badge">3K</span>
+                    <span class="category-badge">5K</span>
+                    <span class="category-badge">10K</span>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://static.wixstatic.com/media/ac347a_647efb6f7ea948f5a439e8ad5a2a0c43~mv2.png" alt="KauSAP Fun Run 2026">
+            </div>
+        </div>
+    </div>
+
+    <!-- <nav>
+        <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#dates">Dates</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#kit">Race Kit</a></li>
+            <li><a href="#gear">Gear</a></li>
+            <li><a href="#course">Course</a></li>
+            <li><a href="#safety">Safety</a></li>
+            <li><a href="#baggage">Baggage</a></li>
+            <li><a href="#program">Program</a></li>
+            <li><a href="#awards">Awards</a></li>
+            <li><a href="#rules">Rules</a></li>
+            <li><a href="#policies">Policies</a></li>
+            <li><a href="#privacy">Privacy</a></li>
+            <li><a href="#afterrun">After Run</a></li>
+            <li><a href="#faq">FAQs</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav> -->
+
+    <div class="container">
+        <div class="intro">
+            Welcome to the <strong>KAUSAP FUN RUN 2026</strong>. This guide contains everything you need to know to prepare for race day—from kit claiming to course rules—so you can focus on running, connecting, and enjoying the experience with your KauSAP community.
+        </div>
+
+        <section id="overview">
+            <h2>1. Event Overview</h2>
+            <p style="font-size: 1.1rem; line-height: 1.8;">
+                The KAUSAP FUN RUN promotes an active lifestyle while encouraging runners to connect, network, and build community through shared movement and conversation. Whether you are a first-time runner or an experienced athlete, this event is designed to be safe, inclusive, and enjoyable.
+            </p>
+            <div class="info-grid" style="margin-top: 30px;">
+                <div class="info-card">
+                    <h3>📅 Date</h3>
+                    <p><strong>March 22, 2026</strong></p>
+                </div>
+                <div class="info-card">
+                    <h3>📍 Venue</h3>
+                    <p><strong>The Grounds, Ortigas East, C5, Pasig City</strong></p>
+                    <p style="margin-top: 5px; color: #666;">Landmark: Frontera Drive (between CCF and Tiendesitas, across Silver City)</p>
+                </div>
+                <div class="info-card">
+                    <h3>🅿️ Parking</h3>
+                    <p>First Come, First Served: <strong>Silver City Parking</strong> and <strong>Tiendesitas</strong></p>
+                </div>
+            </div>
+            <p style="font-size: 1.1rem; line-height: 1.8; margin-top: 20px;">
+                <strong>Community:</strong> 850+ SAP and IT professionals, partners, and friends running for Wellness, Leadership, and Community.
+            </p>
+            <p style="margin-top: 15px; background: #fff3cd; padding: 20px; border-radius: 10px; border-left: 4px solid #ffc107; color: #856404;">
+                ⚠️ <strong>Arrive early. Check-in closes 4:00 AM sharp.</strong>
+            </p>
+        </section>
+
+        <section id="dates">
+            <h2>2. Important Dates & Times</h2>
+            <div class="highlight-box">
+                <h3>Race Day: March 22, 2026 (Sunday)</h3>
+                <p style="font-size: 1.2rem; margin: 10px 0;"><strong>Venue:</strong> The Grounds, Ortigas East, C5, Pasig City</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 30px;">
+                  <div>
+                        <div style="font-size: 2rem; font-weight: 	700;">2:00 AM</div>
+                        <div>Race Kit Pick-up</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; font-weight: 	700;">4:00 AM</div>
+                        <div>Assembly & warm-up</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; font-weight: 700;">4:30 AM</div>
+                        <div>Gun Start 10K</div>
+                    </div>
+                  <div>
+                        <div style="font-size: 2rem; font-weight: 700;">5:00 AM</div>
+                        <div>Gun Start 5K</div>
+                    </div>
+<div>
+                        <div style="font-size: 2rem; font-weight: 700;">5:30 AM</div>
+                        <div>Gun Start 3K</div>
+                    </div>
+                </div>
+            </div>
+            <p style="margin-top: 20px; font-style: italic;">⚠️ Participants are strongly encouraged to arrive early to allow time for warm-up, baggage deposit, and briefing.</p>
+          <p style="margin-top: 15px; background: #fff3cd; padding: 20px; border-radius: 10px; border-left: 4px solid #ffc107; color: #856404;">
+    ⏰ <strong>Late Arrival Policy:</strong> To ensure everyone’s safety and proper road management, participants who arrive more than <strong>15 minutes after their official gun start</strong> will no longer be allowed to begin the race. We encourage everyone to arrive early and be at the starting area at least 30 minutes before their category start time.
+</p>
+
+        </section>
+
+        <section id="categories">
+            <h2>3. Race Categories & Cut-Off Times</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>3K – Fun Run / Walk</h3>
+                    <ul>
+                        <li>Beginner-friendly</li>
+                        <li>Walking allowed</li>
+                        <li><strong>Cut-off time: 1 hour</strong></li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>5K – Open Category</h3>
+                    <ul>
+                        <li>Recreational runners</li>
+                        <li><strong>Cut-off time: 1 hour 30 minutes</strong></li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>10K – Competitive Category</h3>
+                    <ul>
+                        <li>Experienced runners</li>
+                        <li><strong>Cut-off time: 2 hours</strong></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="margin-top: 20px; color: #666;">⚠️ Runners who exceed the cut-off time may be asked to move to the sidewalk or be transported to the finish area for safety.</p>
+        </section>
+
+        <section id="kit">
+            <h2>4. Race Kit Claiming</h2>
+            
+            <h3>What's Inside the Race Kit</h3>
+            <ul>
+                <li>Official KAUSAP FUN RUN shirt</li>
+                <li>Race bib</li>
+                <li>Safety pins</li>
+            </ul>
+
+            <h3>Race Kit Claiming Schedule</h3>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>📦 Delivery</h3>
+                    <p><strong>Starting on March 1, 2026</strong></p>
+                </div>
+				<a href="https://google.com/maps/place/27c+Oxford+St,+Marikina,+1800+Metro+Manila/data=!4m2!3m1!1s0x3397b9a60a943227:0xd98dd9ced08a3ad8?sa=X&ved=1t:242&ictx=111" style="text-decoration: none; color: inherit;" target="_blank">
+  <div class="info-card">
+    <h3>🏢 Kausap Office Pick-up</h3>
+    <p><strong>March 5-6, 2026 | 10 AM - 5PM</strong></p>
+    <p>KauSAP office at 27A Oxford St., Marikina</p>
+  </div>
+</a>
+
+                <div class="info-card">
+                    <h3>📍 Onsite Pick-up</h3>
+                    <p><strong>March 22, 2026</strong></p>
+                    <p>2:00 AM - 3:30 AM at The Grounds</p>
+                </div>
+            </div>
+
+            <h3>Claiming Requirements</h3>
+            <ul>
+                <li>Valid government-issued ID</li>
+                <li>Registration confirmation (printed or digital)</li>
+            </ul>
+
+            <h3>Proxy Claiming</h3>
+            <p>Allowed with:</p>
+            <ul>
+                <li>Authorization letter</li>
+                <li>Copy of participant's ID</li>
+                <li>Copy of proxy's ID</li>
+            </ul>
+
+            <h3>Race Kits & Registration Policies</h3>
+            <ul>
+                <li>Race kits and bibs are <strong>non-transferable</strong></li>
+                <li>Lost, damaged, or forgotten bibs cannot be replaced on race day</li>
+                <li>Unauthorized transfer or alteration of bibs may result in disqualification</li>
+                <li>Registration fees are <strong>non-refundable</strong> and <strong>non-transferable</strong></li>
+                <li>Requests for changes (category, distance, participant details) will not be entertained</li>
+                <li>Unclaimed race kits after the designated claiming period will be forfeited</li>
+                <li>No changing of shirt sizes upon claiming</li>
+            </ul>
+        </section>
+
+        <section id="gear">
+            <h2>5. What to Wear & Bring</h2>
+            <div class="info-grid">
+                <div class="info-card" style="border-left-color: #dc3545;">
+                    <h3 style="color: #dc3545;">✓ Required</h3>
+                    <ul>
+                        <li>Official race bib (must be worn visibly on the front)</li>
+                    </ul>
+                </div>
+                <div class="info-card" style="border-left-color: var(--success);">
+                    <h3 style="color: var(--success);">✓ Recommended</h3>
+                    <ul>
+                        <li>Comfortable running shoes</li>
+                        <li>Lightweight clothing</li>
+                        <li>Cap or visor</li>
+                        <li>Personal hydration bottle</li>
+                        <li>Energy gels or snacks (if needed)</li>
+                    </ul>
+                </div>
+                <div class="info-card" style="border-left-color: #6c757d;">
+                    <h3 style="color: #6c757d;">✗ Prohibited</h3>
+                    <ul>
+                        <li>Pets</li>
+                        <li>Bicycles, scooters, or skates</li>
+                        <li>Baby strollers on the race route</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="course">
+          <a href="https://kausapcommunity.org/kausap-fun-run#maps" style="text-decoration:none; color:inherit" target="_blank"><h2>6. Race Course & Route</h2> </a>
+            <p style="font-size: 1.1rem; margin-bottom: 20px;">The KAUSAP FUN RUN features a safe, urban road course within Ortigas Center.</p>
+            
+            <h3>Course Features</h3>
+            <ul>
+                <li>Clearly marked routes</li>
+                <li>Kilometer markers</li>
+                <li>Trained road marshals and volunteers</li>
+                <li>Traffic management and road closures</li>
+                <li>Hydration stations positioned along the route</li>
+            </ul>
+           
+        </section>
+
+        <section id="safety">
+            <h2>7. Health & Safety</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>💧 Hydration</h3>
+                    <ul>
+                        <li>Water stations at designated points</li>
+                        <li>Hydration stations are available along the route and at the finish line</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>🏥 Medical Support</h3>
+                    <ul>
+                        <li>Medical tents at the start and finish</li>
+                        <li>Roving medical personnel along the route</li>
+                        <li>Ambulance on standby</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>By participating, you confirm that:</h3>
+            <ul>
+                <li>You are physically fit and adequately trained for your chosen distance</li>
+                <li>You understand that running is a strenuous activity and you participate at your own risk</li>
+                <li>Medical and emergency personnel will be available, but participants remain responsible for their own health and well-being</li>
+                <li>Participants must stop or withdraw immediately if instructed by race officials or medical staff</li>
+                <li>The organizers may disqualify or stop any runner showing signs of injury, distress, or unsafe behavior</li>
+            </ul>
+
+            <p style="margin-top: 20px; background: #fff3cd; padding: 20px; border-radius: 10px; border-left: 4px solid #ffc107;">
+                ⚠️ <strong>Important:</strong> Participants feeling unwell should stop immediately and seek assistance from the nearest marshal or medic.
+            </p>
+            <p style="margin-top: 15px; background: #e8f4fd; padding: 20px; border-radius: 10px; border-left: 4px solid var(--secondary); color: var(--secondary);">
+                👶 <strong>Minors:</strong> Participants below 18 years old must have parental/guardian consent.
+            </p>
+        </section>
+
+        <section id="baggage">
+            <h2>8. Baggage Deposit</h2>
+            <ul>
+                <li>Supervised baggage deposit area available</li>
+                <li>Use provided baggage tags</li>
+                <li>Do not leave valuables</li>
+                <li>Organizers are not liable for loss of personal items</li>
+            </ul>
+        </section>
+
+        <section id="program">
+            <h2>9. Race Day Program</h2>
+            <h3>Final Schedule</h3>
+            <div class="schedule-table">
+             	 <div class="schedule-item">
+                    <div class="schedule-time">2:00 AM</div>
+                    <div class="schedule-event">Start of Runners Check-In and Race Kit Pick-Up (Event Day Pick-Up Option)</div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">3:30 AM</div>
+                    <div class="schedule-event">Last Call for Kit Claiming</div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">4:00 AM</div>
+                    <div class="schedule-event">Assembly & Warm-Up</div>
+                </div>
+                <div class="schedule-item" style="background: linear-gradient(90deg, rgba(255,107,53,0.08), transparent);">
+                    <div class="schedule-time">4:30 AM</div>
+                    <div class="schedule-event"><strong>10K Gun Start</strong> (2-hour cut-off)</div>
+                </div>
+                <div class="schedule-item" style="background: linear-gradient(90deg, rgba(255,107,53,0.08), transparent);">
+                    <div class="schedule-time">5:00 AM</div>
+                    <div class="schedule-event"><strong>5K Gun Start</strong> (1.5-hour cut-off)</div>
+                </div>
+                <div class="schedule-item" style="background: linear-gradient(90deg, rgba(255,107,53,0.08), transparent);">
+                    <div class="schedule-time">5:30 AM</div>
+                    <div class="schedule-event"><strong>3K Gun Start</strong> (1-hour cut-off)</div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">6:30 AM</div>
+                    <div class="schedule-event">Recovery Tent Opens</div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">7:00 AM</div>
+                    <div class="schedule-event">Cool Down, Mini Fair, Entertainment & Raffles</div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">7:30 AM</div>
+                    <div class="schedule-event">Awarding Ceremony (Top 3 Finishers Male and Female – 5K and 10K Category)</div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">8:00 AM</div>
+                    <div class="schedule-event">Closing Remarks & Community Group Photo</div>
+                </div>
+            </div>
+            <p style="margin-top: 15px; background: #f8d7da; padding: 20px; border-radius: 10px; border-left: 4px solid #dc3545; color: #721c24;">
+                ⚠️ <strong>Important:</strong> Runners arriving 15 minutes after their gun start will not be allowed to enter the course.
+            </p>
+            <p style="margin-top: 20px; font-style: italic; color: #666;">* Program schedule may be adjusted as necessary.</p>
+        </section>
+
+        <section id="awards">
+            <h2>10. Awards & Recognition</h2>
+            
+            <div class="highlight-box">
+                <h3>🏆 Awards will be given to:</h3>
+                <ul style="font-size: 1.1rem;">
+                    <li>Top 3 Male and Female finishers – 5K</li>
+                    <li>Top 3 Male and Female finishers – 10K</li>
+                </ul>
+            </div>
+
+            <h3>Special Recognition</h3>
+            <ul>
+                <li>Largest participating group</li>
+                <li>Most spirited team</li>
+            </ul>
+
+            <p style="margin-top: 30px; font-size: 1.2rem; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 25px; border-radius: 10px; text-align: center;">
+                🏅 <strong>All finishers will receive a KAUSAP FUN RUN finisher medal.</strong>
+            </p>
+        </section>
+
+        <section id="rules">
+            <h2>11. Rules & Runner Etiquette</h2>
+            <h3>Race Day Requirements</h3>
+            <ul>
+                <li>Wear your assigned bib on the front of your shirt at all times</li>
+                <li><strong>No bib = removal from the course</strong></li>
+                <li>Participants must start at the official start point or risk disqualification</li>
+                <li>Participants are encouraged to wear the official event shirt</li>
+                <li>Gun Time will be used to determine winners</li>
+                <li>All winners must be physically present during the awarding ceremony</li>
+            </ul>
+
+            <h3>Runner Etiquette</h3>
+            <ul>
+                <li>No bib swapping or transfers</li>
+                <li>Follow marshal and organizer instructions</li>
+                <li>Keep right unless overtaking</li>
+                <li>Dispose of trash at designated areas only</li>
+                <li>Please be at the starting line on time. Participants arriving more than 15 minutes after their official gun start will not be permitted to run</li>
+            </ul>
+            <p style="margin-top: 20px; background: #f8d7da; padding: 20px; border-radius: 10px; border-left: 4px solid #dc3545; color: #721c24;">
+                ⚠️ <strong>Failure to follow rules may result in disqualification.</strong>
+            </p>
+        </section>
+
+        <section id="policies">
+            <h2>12. Event Policies & Waivers</h2>
+            <ul>
+                <li>By registering, you release and discharge the organizers, sponsors, partners, volunteers, and venue hosts from any claims, injuries, damages, or losses arising from participation, except in cases of gross negligence</li>
+                <li>The organizers reserve the right to disqualify participants who violate race rules</li>
+                <li>The event may be postponed, modified, or cancelled due to severe weather, public safety concerns, or force majeure (acts of God, disasters, emergencies, government restrictions, etc.)</li>
+            </ul>
+
+            <h3>Weather Policy</h3>
+            <ul>
+                <li>The race will proceed rain or shine</li>
+                <li>In case of extreme weather, organizers may delay, shorten, or cancel the race for safety</li>
+                <li>Announcements will be made on-site and through official channels</li>
+            </ul>
+        </section>
+
+        <section id="privacy">
+            <h2>13. Media & Data Privacy</h2>
+            <ul>
+                <li>You grant permission for the organizers to use your name, photos, videos, and race results for documentation, social media, and promotional purposes without compensation</li>
+                <li>Personal information will be used only for event-related purposes and handled in accordance with the <strong>Data Privacy Act of 2012 (RA 10173)</strong></li>
+                <li>Reasonable measures will be taken to protect your data</li>
+            </ul>
+        </section>
+
+        <section id="afterrun">
+            <h2>14. After Your Run</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>🎪 Mini Fair</h3>
+                    <p>Visit the Mini Fair for snacks, partner booths, and networking.</p>
+                </div>
+                <div class="info-card">
+                    <h3>🎉 Stay for the Program</h3>
+                    <p>Stay for raffles, awarding, and the community photo.</p>
+                </div>
+            </div>
+            <div class="highlight-box" style="text-align: center; margin-top: 30px;">
+                <h3>Share your experience!</h3>
+                <p style="font-size: 1.3rem; margin-top: 15px; letter-spacing: 1px;">
+                    #KauSAP &nbsp; #KauSAPFunRun2026 &nbsp; #OneRunOneCommunity &nbsp; #SAPITCommunity
+                </p>
+            </div>
+        </section>
+
+        <section id="faq">
+            <h2>15. FAQs (Quick Reference)</h2>
+            <div class="faq-item">
+                <div class="faq-question">What happens if I arrive late for my category start?</div>
+                <div class="faq-answer">To maintain safety and proper event timing, participants who arrive more than 15 minutes after their official gun start will no longer be allowed to begin the race. We strongly encourage arriving early to avoid missing your start time.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Can I walk the 3K?</div>
+                <div class="faq-answer">Yes, walking is allowed in the 3K category.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Is this run beginner-friendly?</div>
+                <div class="faq-answer">Yes. The event is designed for runners of all levels.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Is parking available?</div>
+                <div class="faq-answer">Limited parking is available nearby. Arrive early or carpool. First come first serve. Parking checking closes at 4:00 am</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Will there be toilets?</div>
+                <div class="faq-answer">Yes, portable toilets will be available near the assembly area.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Can I still claim my race kit on race day? Until what time is the race kit claiming?</div>
+                <div class="faq-answer">Yes, the race kit claiming is at 2:00 AM - 3:30 AM at The Grounds.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">What happens if I miss the cut-off time?</div>
+                <div class="faq-answer">For safety reasons, runners who exceed the cut-off time will be asked to move to the sidewalk or may be transported to the finish area.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Can I run with my friend's bib?</div>
+                <div class="faq-answer">No. Bib swapping or transfers are strictly prohibited and may result in disqualification.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">What should I do if I feel unwell during the race?</div>
+                <div class="faq-answer">Stop immediately and seek assistance from the nearest marshal or medical personnel. Your safety is our priority.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Are there water stations along the route?</div>
+                <div class="faq-answer">Yes, hydration stations are positioned at designated points along the route, plus water at the finish line.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Can someone else claim my race kit for me?</div>
+                <div class="faq-answer">Yes, proxy claiming is allowed with an authorization letter, copy of participant's ID, and copy of proxy's ID.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">What if it rains on race day?</div>
+                <div class="faq-answer">The race will proceed rain or shine. In case of extreme weather conditions, organizers may delay, shorten, or cancel for safety. Check official channels for updates.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Will I receive a medal?</div>
+                <div class="faq-answer">Yes! All finishers will receive a KAUSAP FUN RUN finisher medal.</div>
+            </div>
+          
+          
+        </section>
+
+        <section id="contact">
+            <div class="cta-section">
+                <h2>16. Stay Connected</h2>
+                <p style="font-size: 1.2rem; margin: 20px 0;">For updates, announcements, and last-minute advisories:</p>
+                
+                <div class="social-links">
+                    <a href="https://www.facebook.com/kausapfunrun" class="social-btn" target="_blank">📘 Facebook</a>
+                    <a href="https://www.instagram.com/kausapfunrun/" class="social-btn" target="_blank">📸 Instagram</a>
+                    <a href="https://www.linkedin.com/company/kausap-org/posts/?feedView=all" class="social-btn" target="_blank">🏢 LinkedIn</a>
+                </div>
+
+                <div class="hashtags">
+                    #KauSAP • #KauSAPFunRun2026 • #OneRunOneCommunity • #SAPITCommunity
+                </div>
+
+                <p style="margin-top: 30px; font-size: 1.1rem;">
+                    📧 For inquiries: <strong>secretariat@kausap.org</strong>
+                </p>
+            </div>
+        </section>
+
+        <section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 40px; border-radius: 20px; text-align: center; margin-top: 60px;">
+            <h2 style="color: white; font-size: 2.5rem;">Final Reminder</h2>
+            <p style="font-size: 1.3rem; line-height: 1.8; margin: 30px 0;">
+                Run smart. Stay hydrated. Talk to someone new.<br>
+                This is your run, your health, your KauSAP community.
+            </p>
+            <p style="font-size: 1.5rem; font-weight: 700; margin-top: 30px;">
+                Good luck and see you at the starting line! 🏃‍♂️🏃‍♀️
+            </p>
+        </section>
+    </div>
+
+    <footer>
+        <p style="font-size: 1.2rem; margin-bottom: 10px;">KAUSAP FUN RUN 2026</p>
+        <p>March 22, 2026 • Ortigas Center</p>
+        <p style="margin-top: 20px; opacity: 0.7;">© 2026 KAUSAP. All rights reserved.</p>
+    </footer>
+
+    <div class="scroll-top" id="scrollTop">↑</div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
